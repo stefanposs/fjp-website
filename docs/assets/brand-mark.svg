@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="Gebäude und Blatt">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#087c5b"/>
+  <path d="M27 46V24l15-10 12 8v24H39V35h-6v11" fill="none" stroke="#fffdf4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 44c-6-11 0-19 14-24 2 14-3 22-14 24Z" fill="#d5e7b2"/>
+  <path d="M12 49c2-9 5-15 10-21" fill="none" stroke="#fffdf4" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M44 24v4" fill="none" stroke="#fffdf4" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

@@ -42,7 +42,12 @@ ck(not (root/'dist/sitemap.xml').exists(),'preview not in sitemap')
 portable=(root/'preview.html').read_text();ck('data:image/webp;base64,' in portable,'portable pictures')
 ck('href="#detail-sanierung"' in portable,'portable details')
 ck(not re.search(r'(?:src|href)="assets/',portable),'portable no separate assets')
-ck(subprocess.run([sys.executable,str(root/'scripts/build.py'),'--production'],capture_output=True).returncode!=0,'publish gate')
+with tempfile.TemporaryDirectory() as gate_tmp:
+ qgate=Path(gate_tmp)
+ for folder in ('content','assets','scripts'): shutil.copytree(root/folder,qgate/folder)
+ cfg_gate=json.loads((qgate/'content/site.json').read_text());cfg_gate['legal_approved']=False
+ (qgate/'content/site.json').write_text(json.dumps(cfg_gate))
+ ck(subprocess.run([sys.executable,str(qgate/'scripts/build.py'),'--production'],capture_output=True).returncode!=0,'publish gate')
 ck(json.loads(ld)['address']['streetAddress']=='Klaus-Kordel-Straße 18','corrected business street')
 ck(json.loads(ld)['telephone']=='+4965859929912','confirmed business phone')
 ck('tel:+496585991414' not in portable and '06585 991414' not in portable,'old phone removed from interactive preview')
@@ -89,7 +94,7 @@ with tempfile.TemporaryDirectory() as tmp:
  registry=json.loads((q/'content/image-rights.json').read_text()); registry['public_release_approved']=True
  for asset in registry['assets']:asset['release_approved']=True
  (q/'content/image-rights.json').write_text(json.dumps(registry))
- (q/'content/legal').mkdir()
+ (q/'content/legal').mkdir(exist_ok=True)
  for name in ('impressum','datenschutz'):(q/'content/legal'/f'{name}.html').write_text('<h1>Synthetischer Rechtstext</h1><p>'+('Nur isolierter Test. '*12)+'</p>')
  for bad in ('TODO','Entwurf','Platzhalter','vorläufig'):
   legal=q/'content/legal/impressum.html'

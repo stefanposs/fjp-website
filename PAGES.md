@@ -1,10 +1,10 @@
 # GitHub Pages (main /docs)
 
-Kein Livegang. Die fertige Website wird ausschließlich im Ordner `docs/` versioniert. Der Quellcode liegt getrennt im Repository-Root. Bis zur Freigabe enthält `docs/` lediglich einen Platzhalter, kein HTML und keine Kundeninhalte.
+Die freigegebene statische Informationswebsite wird ausschließlich aus `main/docs` veröffentlicht. Der Quellcode liegt getrennt im Repository-Root. Die Erstveröffentlichung wurde am 29.12.2026 ausdrücklich freigegeben. Kein Checkout, keine Onlinebuchung und kein Tracking; die konkrete Zulässigkeit der kommerziellen Nutzung durch GitHub ist nicht separat bestätigt. Bei einem Hostingwechsel muss die Datenschutzerklärung angepasst werden.
 
 ## Freigabe und Build
 1. Fachinhaber bestätigt Leistungen, Kontaktdaten, Impressum, Datenschutz, Bildrechte und Hosting. Die Eignung für diese Website nach den [GitHub Pages-Nutzungsgrenzen](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) ist zu klären. Kein Checkout oder SaaS.
-2. Freigegebene Rechtstexte unter `content/legal/impressum.html` und `content/legal/datenschutz.html` bewusst in einem geprüften PR versionieren. Diese Dateien sind bis dahin ignoriert und nicht enthalten.
+2. Freigegebene Rechtstexte unter `content/legal/impressum.html` und `content/legal/datenschutz.html` bewusst in einem geprüften PR versionieren. Nur freigegebene Rechtstexte werden bewusst versioniert; keine internen oder privaten Entwürfe.
 3. Alle fünf Freigabefelder in `content/site.json` und Bildrechte in `content/image-rights.json` erst nach menschlicher Freigabe setzen.
 4. Lokal testen:
    ```sh
