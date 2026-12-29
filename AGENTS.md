@@ -1,7 +1,7 @@
 # FJP Website · Agent-Betrieb
 
 ## Ziel
-Mehr qualifizierte Anfragen aus Trier, Ralingen und Trier-Saarburg. Inhalte helfen echten Eigentümern. Nicht möglichst viele Seiten erzeugen. Keine Rankinggarantie.
+Mehr qualifizierte Anfragen aus Trier, Bitburg und Umgebung. Inhalte helfen echten Eigentümern. Nicht möglichst viele Seiten erzeugen. Keine Rankinggarantie.
 
 ## Rollen und Freigabe
 - Owner: Franz-Josef Poß, fachliche Aussagen, reale Leistungen, NAP, Kundenkontakt und Rechtstexte.

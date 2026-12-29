@@ -1,13 +1,13 @@
 {
   "review_date": "2026-12-29",
-  "public_release_approved": false,
+  "public_release_approved": true,
   "assets": [
     {
       "file": "assets/brand-mark.svg",
       "origin": "Neuer eigener SVG-Entwurf; Motiv Gebäude und Natur und Grün aus vorhandener Gestaltung",
-      "rights": "Freigabe der überarbeiteten Wort-Bild-Marke durch den Berechtigten steht aus",
-      "role": "Entwurf Unternehmenslogo",
-      "release_approved": false
+      "rights": "Eigenständiger Entwurf; Veröffentlichung durch Auftraggeber freigegeben",
+      "role": "Unternehmenslogo",
+      "release_approved": true
     },
     {
       "file": "assets/portrait-fjp.webp",
@@ -24,7 +24,7 @@
       "license": "https://creativecommons.org/publicdomain/zero/1.0/",
       "modifications": "Verkleinert, WebP-Konvertierung",
       "role": "Regionales Symbolmotiv, kein Kundenprojekt",
-      "release_approved": false
+      "release_approved": true
     }
   ]
 }

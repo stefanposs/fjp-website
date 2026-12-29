@@ -8,11 +8,11 @@
   "phone": "06585 9929912",
   "phone_uri": "+4965859929912",
   "email": "info@franz-josefposs.de",
-  "domain": "https://franz-josefposs.de",
-  "verified_for_publication": false,
-  "hosting_approved": false,
-  "legal_approved": false,
-  "content_approved": false,
+  "domain": "https://stefanposs.github.io/fjp-website",
+  "verified_for_publication": true,
+  "hosting_approved": true,
+  "legal_approved": true,
+  "content_approved": true,
   "services": [
     {
       "id": "energieberatung",
@@ -163,7 +163,7 @@
       "a": "Ein iSFP zeigt auf Grundlage einer energetischen Gebäudeanalyse sinnvolle Modernisierungsschritte. Bei geförderter Energieberatung gelten besondere fachliche Vorgaben. Welche Beratungsleistung und Förderung zu Ihrem Gebäude passen, klären wir im persönlichen Gespräch."
     }
   ],
-  "image_rights_approved": false,
+  "image_rights_approved": true,
   "guides": [
     {
       "slug": "kosten-energieberatung-trier",
