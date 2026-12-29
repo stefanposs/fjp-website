@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-12-29",
+  "public_release_approved": false,
+  "assets": [
+    {
+      "file": "assets/brand-mark.svg",
+      "origin": "Neuer eigener SVG-Entwurf; Motiv Gebäude und Natur und Grün aus vorhandener Gestaltung",
+      "rights": "Freigabe der überarbeiteten Wort-Bild-Marke durch den Berechtigten steht aus",
+      "role": "Entwurf Unternehmenslogo",
+      "release_approved": false
+    },
+    {
+      "file": "assets/portrait-fjp.webp",
+      "origin": "Eigene Aufnahme des Unternehmens",
+      "rights": "Aufnahme und Zustimmung zur Veröffentlichung bestätigt; keine allgemeine Lizenz für Dritte.",
+      "modifications": "WebP-Kompression, ursprüngliche Abmessungen und exakt gleicher Alphakanal; keine Retusche. Ausschnitt im CSS.",
+      "role": "Porträt des persönlichen Ansprechpartners",
+      "release_approved": true
+    },
+    {
+      "file": "assets/house.webp",
+      "origin": "https://commons.wikimedia.org/wiki/File:Trier_Lindenstrasse_33_H1a.jpg",
+      "author": "Helge Klaus Rieder",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Verkleinert, WebP-Konvertierung",
+      "role": "Regionales Symbolmotiv, kein Kundenprojekt",
+      "release_approved": false
+    }
+  ]
+}

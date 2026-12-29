@@ -1,0 +1,9 @@
+dist/
+preview.html
+content/structured-data.review.json
+content/legal/
+__pycache__/
+*.pyc
+.env
+.env.*
+node_modules/

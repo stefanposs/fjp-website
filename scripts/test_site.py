@@ -1,0 +1,105 @@
+import json, re, subprocess, sys, tempfile, shutil
+from pathlib import Path
+from html.parser import HTMLParser
+root=Path(__file__).resolve().parents[1]
+subprocess.run([sys.executable,str(root/'scripts/build.py')],check=True)
+class Scan(HTMLParser):
+ def __init__(self):
+  super().__init__();self.tags=[];self.ids=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs);self.tags.append((tag,a))
+  if 'id' in a:self.ids.append(a['id'])
+checks=0
+def ck(cond,msg):
+ global checks
+ assert cond,msg
+ checks+=1
+for f in sorted((root/'dist').glob('*.html')):
+ t=f.read_text();s=Scan();s.feed(t)
+ ck('<html lang="de">' in t,f'{f.name}: lang')
+ ck(t.count('<h1>')==1,f'{f.name}: h1')
+ ck('name="description"' in t and '<title>' in t,f'{f.name}: SEO')
+ ck('noindex,nofollow' in t,f'{f.name}: noindex')
+ ck(len(set(s.ids))==len(s.ids),f'{f.name}: IDs')
+ ck(not re.search(r'localStorage|sessionStorage|document\.cookie|gtag\(|fbq\(',t),f'{f.name}: tracker')
+ for tag,a in s.tags:
+  if tag=='img':ck('alt' in a,f'{f.name}: alt')
+  for attr in ('src','href'):
+   if attr not in a:continue
+   h=a[attr]
+   if h.startswith(('https://','mailto:','tel:','data:')): 
+    if attr=='src':ck(h.startswith('data:'),f'{f.name}: external image/script')
+    continue
+   base,_,anchor=h.partition('#'); dst=f.parent/base if base else f
+   ck(dst.exists(),f'{f.name}: broken {h}')
+   if anchor and dst.suffix=='.html':
+    other=Scan();other.feed(dst.read_text());ck(anchor in other.ids,f'{f.name}: missing anchor {h}')
+home=(root/'dist/index.html').read_text()
+ld=re.search(r'<script type="application/ld\+json">(.*?)</script>',home).group(1)
+ck(json.loads(ld)['name'].startswith('Franz-Josef Poß'),'LocalBusiness schema')
+ck((root/'dist/robots.txt').read_text()=='User-agent: *\nDisallow: /\n','robots blocks preview')
+ck(not (root/'dist/sitemap.xml').exists(),'preview not in sitemap')
+portable=(root/'preview.html').read_text();ck('data:image/webp;base64,' in portable,'portable pictures')
+ck('href="#detail-sanierung"' in portable,'portable details')
+ck(not re.search(r'(?:src|href)="assets/',portable),'portable no separate assets')
+ck(subprocess.run([sys.executable,str(root/'scripts/build.py'),'--production'],capture_output=True).returncode!=0,'publish gate')
+ck(json.loads(ld)['address']['streetAddress']=='Klaus-Kordel-Straße 18','corrected business street')
+ck(json.loads(ld)['telephone']=='+4965859929912','confirmed business phone')
+ck('tel:+496585991414' not in portable and '06585 991414' not in portable,'old phone removed from interactive preview')
+ck(json.loads(ld)['address']['postalCode']=='54296' and json.loads(ld)['address']['addressLocality']=='Trier','corrected city and postcode')
+ck('Im Unterland 17' not in portable and '54310' not in portable,'old business address removed')
+ck(home.count('class="need"')==3,'three needs-first paths')
+ck('assets/house.webp' in home and 'kein Referenzprojekt' in home,'local regional image')
+ck('assets/portrait-fjp.webp' in home and 'portrait-hero' in home,'actual portrait in hero')
+ck('assets/brand-mark.svg' in home and 'logo-original.png' not in home,'new vector logo')
+ck(portable.count('data:image/webp;base64,')>=2 and 'data:image/svg+xml;base64,' in portable,'portable portrait and vector logo')
+ck('Fotograf' in (root/'dist/bildnachweise.html').read_text(),'portrait rights stated')
+ck('family.webp' not in home and 'trier.webp' not in home,'no third-party lifestyle image')
+ck('id="decision-card"' in home and 'data-goal="kosten"' in home,'consultation check')
+ck('data-portable="true"' in portable,'portable consultation check')
+ck('CC0 1.0' in (root/'dist/bildnachweise.html').read_text(),'hero provenance')
+ck('Energieberatung in Trier.' in home.split('<h1>',1)[1].split('</h1>',1)[0],'H1 local intent')
+ck('class="hero-phone"' in home,'direct phone surfaced')
+ck('href="kosten-energieberatung-trier.html"' in home,'cost guide linked')
+ck('id="guide-kosten"' in portable and 'href="#guide-kosten"' in portable,'portable guide included')
+ck((root/'assets/portrait-fjp.webp').stat().st_size<100000,'performance: portrait under 100 KB')
+ck(json.loads(ld)['@id'].endswith('/#beratung'),'stable business ID')
+for slug in ('energieberatung-trier','sanierungsplanung','foerdermittelberatung'):
+ text=(root/'dist'/f'{slug}.html').read_text()
+ ck('class="example-grid"' in text and 'class="sources-note"' in text,slug+' decision specific content')
+ ck('class="result-box"' in text or 'result-box' in text,slug+' deliverable')
+ ck('https://' in text,slug+' citations')
+# Ensure portable anchor and file integrity, including new guide and links.
+scan=Scan();scan.feed(portable)
+ck(len(scan.ids)==len(set(scan.ids)),'portable IDs unique')
+for tag,a in scan.tags:
+ href=a.get('href','')
+ if href.startswith('#'):ck(href[1:] in scan.ids,'portable anchor '+href)
+ if href.endswith('.html') and not href.startswith('https://'):ck(False,'dangling standalone link '+href)
+ck('noindex,nofollow' in portable,'portable draft protected')
+ck(portable.count('<h1>')==1,'portable single primary heading')
+# Test production architecture only with fake data in a separate temp copy, not published.
+with tempfile.TemporaryDirectory() as tmp:
+ q=Path(tmp);shutil.copytree(root/'content',q/'content');shutil.copytree(root/'assets',q/'assets');shutil.copytree(root/'scripts',q/'scripts');cfg=json.loads((q/'content/site.json').read_text())
+ for k in ('verified_for_publication','hosting_approved','legal_approved','content_approved','image_rights_approved'):cfg[k]=True
+ cfg['domain']='https://example.invalid';(q/'content/site.json').write_text(json.dumps(cfg))
+ registry=json.loads((q/'content/image-rights.json').read_text()); registry['public_release_approved']=True
+ for asset in registry['assets']:asset['release_approved']=True
+ (q/'content/image-rights.json').write_text(json.dumps(registry))
+ (q/'content/legal').mkdir()
+ for name in ('impressum','datenschutz'):(q/'content/legal'/f'{name}.html').write_text('<h1>Synthetischer Rechtstext</h1><p>'+('Nur isolierter Test. '*12)+'</p>')
+ subprocess.run([sys.executable,str(q/'scripts/build.py'),'--production'],check=True,capture_output=True)
+ t=(q/'dist/index.html').read_text()
+ ck('rel="canonical" href="https://example.invalid/"' in t,'production canonical')
+ ck('index,follow' in t and 'noindex,nofollow' not in t,'production indexable')
+ ck('User-agent: OAI-SearchBot\nAllow: /' in (q/'dist/robots.txt').read_text(),'production search bot')
+ ck('User-agent: GPTBot\nDisallow: /' in (q/'dist/robots.txt').read_text(),'training bot blocked')
+ ck('https://example.invalid/sitemap.xml' in (q/'dist/robots.txt').read_text(),'production sitemap reference')
+ ck((q/'dist/sitemap.xml').read_text().count('<loc>')==5,'production sitemap pages')
+ ck('Private Vorschau' not in t,'preview banner removed')
+ ck('noindex,nofollow' in (q/'preview.html').read_text(),'production still emits private portable preview')
+ ck('https://example.invalid/kosten-energieberatung-trier.html' in (q/'dist/sitemap.xml').read_text(),'cost guide listed')
+ ck('href="impressum.html">Impressum (Entwurf)' not in t,'production footer')
+ (q/'assets/unapproved.png').write_bytes(b'not a real image')
+ ck(subprocess.run([sys.executable,str(q/'scripts/build.py'),'--production'],capture_output=True).returncode!=0,'unregistered image blocks production')
+print(f'PASS: {checks} checks')

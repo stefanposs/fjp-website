@@ -1,0 +1,215 @@
+{
+  "name": "Franz-Josef Poß",
+  "brand": "Gebäudeenergieberatung",
+  "location": "Trier",
+  "address": "Klaus-Kordel-Straße 18",
+  "postcode": "54296",
+  "region": "Trier und Umgebung",
+  "phone": "06585 9929912",
+  "phone_uri": "+4965859929912",
+  "email": "info@franz-josefposs.de",
+  "domain": "https://franz-josefposs.de",
+  "verified_for_publication": false,
+  "hosting_approved": false,
+  "legal_approved": false,
+  "content_approved": false,
+  "services": [
+    {
+      "id": "energieberatung",
+      "title": "Gebäudeenergieberatung",
+      "short": "Verstehen, wo Ihr Haus Energie verliert und welche Sanierung sich wirklich lohnt.",
+      "slug": "energieberatung-trier",
+      "icon": "home",
+      "text": "Eine fundierte Bestandsaufnahme ist die Grundlage für jede gute Sanierungsentscheidung. Franz-Josef Poß unterstützt Sie dabei, baulichen Zustand, energetischen Bestand und Ihre Ziele gemeinsam zu betrachten.",
+      "points": [
+        "Energetischen Ist-Zustand aufnehmen und berechnen",
+        "Sanierungsvarianten besprechen und wirtschaftlich vergleichen",
+        "Maßnahmen aufeinander abstimmen"
+      ],
+      "question": "Welche Unterlagen helfen beim Erstgespräch?",
+      "answer": "Grundrisse, Baujahr, Angaben zur Heizungsanlage und vorhandene Verbrauchsdaten sind hilfreich. Fehlende Unterlagen können wir im Gespräch klären.",
+      "decision": "Wann ist eine Energieberatung sinnvoll?",
+      "decision_answer": "Wenn Sie hohe Heizkosten haben, ein älteres Haus modernisieren oder vor einer größeren Investition stehen. Eine Bestandsaufnahme zeigt, welche Bauteile und Anlagen zu Ihrem Energiebedarf beitragen und wo weitere Untersuchungen sinnvoll sind.",
+      "cases": [
+        {
+          "title": "Hohe Heizkosten im Altbau",
+          "text": "Verbrauchswerte allein zeigen noch nicht, ob die Ursache beim Heizbetrieb, bei der Gebäudehülle oder beim Nutzungsverhalten liegt. Eine systematische Bestandsaufnahme hilft, die Ursachen zu unterscheiden."
+        },
+        {
+          "title": "Fenster, Dach oder Fassade stehen ohnehin an",
+          "text": "Wenn eine Instandsetzung geplant ist, lohnt es sich, die energetischen Möglichkeiten gleich mit zu betrachten. So können die Maßnahmen besser zusammenpassen."
+        }
+      ],
+      "result": "Eine nachvollziehbare Einschätzung des Ist-Zustands und der sinnvollen nächsten Schritte. Die konkreten Berechnungen und Unterlagen stimmen wir vor dem Auftrag ab.",
+      "sources": [
+        {
+          "title": "Energieeffizienz-Expertenliste: Orientierung für private Bauherren",
+          "url": "https://www.energie-effizienz-experten.de/fuer-private-bauherren/weitere-informationen"
+        }
+      ]
+    },
+    {
+      "id": "sanierung",
+      "title": "Sanierungsplanung",
+      "short": "Ein sinnvoller Fahrplan, statt einzelne Maßnahmen ohne Gesamtkonzept umzusetzen.",
+      "slug": "sanierungsplanung",
+      "icon": "route",
+      "text": "Ein neues Fenster, eine neue Heizung oder Dämmung wirkt am besten, wenn die Maßnahmen zueinander passen. Wir betrachten Varianten, Reihenfolge und Kosten gemeinsam und entwickeln eine langfristig sinnvolle Strategie.",
+      "points": [
+        "Maßnahmen in eine passende Reihenfolge bringen",
+        "Kosten und Nutzen verschiedener Varianten gegenüberstellen",
+        "Einen Sanierungsfahrplan als Entscheidungsgrundlage erarbeiten"
+      ],
+      "question": "Muss ich alles auf einmal sanieren?",
+      "answer": "Nein. Gerade bei einer schrittweisen Sanierung ist es wichtig, die einzelnen Schritte so zu planen, dass spätere Maßnahmen nicht unnötig erschwert werden.",
+      "decision": "Erst die Heizung oder erst dämmen?",
+      "decision_answer": "Entscheidend sind der Zustand des Hauses, der aktuelle Wärmebedarf, die Lebensdauer der Anlage und die geplanten späteren Maßnahmen. Wenn die Heizung noch funktioniert, lässt sich die Reihenfolge häufig gezielt planen. Bei einem Defekt kann der Handlungsdruck anders sein.",
+      "cases": [
+        {
+          "title": "Eine funktionierende Heizung und eine ungedämmte Fassade",
+          "text": "Eine spätere Dämmung kann den Wärmebedarf verändern. Die neue Heiztechnik sollte deshalb nicht allein für den heutigen Zustand dimensioniert werden."
+        },
+        {
+          "title": "Ein Haus, das über Jahre modernisiert werden soll",
+          "text": "Schon bei der ersten Maßnahme lohnt es sich, spätere Anschlüsse und Abhängigkeiten zu betrachten. Das hilft, doppelte Arbeiten zu vermeiden."
+        }
+      ],
+      "result": "Ein abgestimmter Plan mit nachvollziehbarer Reihenfolge, möglichen Varianten und einer wirtschaftlichen Betrachtung. Ein formell geförderter iSFP ist eine gesondert zu prüfende Leistung.",
+      "sources": [
+        {
+          "title": "Verbraucherzentrale: individueller Sanierungsfahrplan",
+          "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/individueller-sanierungsfahrplan-isfp-modernisieren-mit-koepfchen-59828"
+        },
+        {
+          "title": "dena: Methodik zum Sanierungsfahrplan",
+          "url": "https://www.dena.de/projekte/energieberatung-und-individueller-sanierungsfahrplan-isfp"
+        }
+      ]
+    },
+    {
+      "id": "foerderung",
+      "title": "Fördermittelberatung",
+      "short": "Passende Fördermöglichkeiten klären und bei der Antragstellung unterstützen.",
+      "slug": "foerdermittelberatung",
+      "icon": "document",
+      "text": "Förderbedingungen verändern sich. Die Möglichkeiten werden passend zum geplanten Vorhaben geprüft, damit Sie die nächsten Schritte und die erforderlichen Nachweise verstehen.",
+      "points": [
+        "Fördermöglichkeiten für das Vorhaben prüfen",
+        "Kosten einschließlich möglicher Zuschüsse betrachten",
+        "Bei der Antragstellung unterstützen"
+      ],
+      "question": "Bekomme ich garantiert einen Zuschuss?",
+      "answer": "Nein. Förderfähigkeit, Förderhöhe und Antragstellung hängen vom Vorhaben und den jeweils geltenden Programmbedingungen ab. Verbindliche Zusagen trifft die zuständige Förderstelle.",
+      "decision": "Welche Förderung passt zu meiner Sanierung?",
+      "decision_answer": "Beim Sanieren eines Wohnhauses können je nach Vorhaben unterschiedliche Bundesprogramme relevant sein. Erst Maßnahme, Gebäude und Antragsteller klären, dann die derzeit gültigen Förderbedingungen und erforderlichen Nachweise prüfen.",
+      "cases": [
+        {
+          "title": "Förderung der Energieberatung",
+          "text": "Für eine geförderte Energieberatung gelten besondere Anforderungen an die Beratung und die nachgewiesene Qualifikation des Beratenden. Prüfen Sie die entsprechende Kategorie in der Energieeffizienz-Expertenliste."
+        },
+        {
+          "title": "Förderung eines Heizungstauschs",
+          "text": "Die KfW nennt für bestimmte Heizungszuschüsse einen Vertrag mit Fördervorbehalt als Voraussetzung für die Antragstellung. Starten Sie das Vorhaben nicht, bevor Sie die konkreten Programmbedingungen geprüft haben."
+        }
+      ],
+      "result": "Klarheit über die infrage kommenden Programme, erforderliche Nachweise und die nächsten Schritte. Förderzusage und konkrete Beträge hängen von der zuständigen Stelle und dem Vorhaben ab.",
+      "sources": [
+        {
+          "title": "Offizielle Förderdatenbank: Energieberatung für Wohngebäude",
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/energieberatung-fuer-wohngebaude.html"
+        },
+        {
+          "title": "KfW: aktuelle Heizungsförderung",
+          "url": "https://www.kfw.de/inlandsfoerderung/Heizungsf%C3%B6rderung/"
+        },
+        {
+          "title": "Energieeffizienz-Expertenliste",
+          "url": "https://www.energie-effizienz-experten.de/"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Für welche Gebäude ist die Beratung gedacht?",
+      "a": "Der Schwerpunkt dieser Website liegt auf der energetischen Sanierung von Wohngebäuden. Ob Ihr konkretes Vorhaben passt, klären wir im Gespräch."
+    },
+    {
+      "q": "Muss ich die Sanierung bereits konkret geplant haben?",
+      "a": "Nein. Gerade am Anfang hilft eine Bestandsaufnahme dabei, sinnvolle Maßnahmen und deren Reihenfolge festzulegen."
+    },
+    {
+      "q": "Wie läuft eine Anfrage ab?",
+      "a": "Sie melden sich telefonisch oder per E-Mail mit einer kurzen Beschreibung. Danach klären wir, welche Beratung zu Ihrem Vorhaben passt."
+    },
+    {
+      "q": "In welcher Region findet die Beratung statt?",
+      "a": "Mein Büro liegt in Trier-Kürenz. Die Beratung richtet sich insbesondere an Eigentümerinnen und Eigentümer in Trier und Umgebung. Weitere Orte können wir persönlich abstimmen."
+    },
+    {
+      "q": "Was kostet eine Energieberatung in Trier?",
+      "a": "Das Honorar richtet sich vor allem nach Größe und Komplexität des Hauses, verfügbaren Unterlagen und der gewünschten Auswertung. Vor einer Beauftragung klären wir Umfang und Honorar. Bei einer förderfähigen Beratung können Zuschüsse infrage kommen."
+    },
+    {
+      "q": "Soll ich zuerst die Heizung tauschen oder die Gebäudehülle verbessern?",
+      "a": "Die Reihenfolge hängt von Wärmebedarf, Zustand des Gebäudes und Ihrer bestehenden Anlage ab. Ein abgestimmter Plan hilft, Fehlentscheidungen zu vermeiden. Eine pauschale Reihenfolge wäre nicht seriös."
+    },
+    {
+      "q": "Kann ich eine Förderung für meine Sanierung beantragen?",
+      "a": "Die Bedingungen unterscheiden sich je nach Förderprogramm. Klären Sie Förderfähigkeit, Nachweise und den zulässigen Zeitpunkt des Vertragsabschlusses vor der Beauftragung. Bei einigen Programmen ist ein Vertrag mit Fördervorbehalt erforderlich. Die Entscheidung trifft die zuständige Förderstelle."
+    },
+    {
+      "q": "Was ist ein individueller Sanierungsfahrplan (iSFP)?",
+      "a": "Ein iSFP zeigt auf Grundlage einer energetischen Gebäudeanalyse sinnvolle Modernisierungsschritte. Bei geförderter Energieberatung gelten besondere fachliche Vorgaben. Welche Beratungsleistung und Förderung zu Ihrem Gebäude passen, klären wir im persönlichen Gespräch."
+    }
+  ],
+  "image_rights_approved": false,
+  "guides": [
+    {
+      "slug": "kosten-energieberatung-trier",
+      "id": "kosten",
+      "title": "Was kostet eine Energieberatung in Trier?",
+      "description": "Wovon das Honorar für eine Gebäudeenergieberatung abhängt, wie Sie Angebote vergleichen und welche Angaben für ein Erstgespräch helfen.",
+      "intro": "Die Kosten hängen von Ihrem Gebäude und der gewünschten Beratungsleistung ab. Ein kleines Haus mit guten Unterlagen erfordert oft weniger Aufwand als ein komplexes Mehrfamilienhaus mit unklarer Bausubstanz. Vor der Beauftragung sollten Umfang, Honorar und die erwarteten Ergebnisse geklärt sein.",
+      "sections": [
+        {
+          "title": "Diese vier Punkte beeinflussen das Honorar",
+          "points": [
+            "Art und Größe des Gebäudes, Zahl der Wohneinheiten",
+            "Zustand und Verfügbarkeit von Plänen, Verbrauchsdaten und Heizungsinformationen",
+            "Benötigter Leistungsumfang: erste Orientierung, Berechnung, Variantenvergleich oder ausführlicher Fahrplan",
+            "Zusätzliche Termine, Untersuchungen und besondere Anforderungen an Förderunterlagen"
+          ]
+        },
+        {
+          "title": "So vergleichen Sie zwei Angebote sinnvoll",
+          "points": [
+            "Sind die Bestandsaufnahme und die Auswertung enthalten?",
+            "Welche Ergebnisse erhalten Sie schriftlich und werden sie erklärt?",
+            "Sind erforderliche Zusatzleistungen eindeutig abgegrenzt?",
+            "Wie werden mögliche Fördermittel und das tatsächlich zu zahlende Honorar behandelt?"
+          ]
+        },
+        {
+          "title": "Was Sie für eine erste Anfrage vorbereiten können",
+          "points": [
+            "Ort, Gebäudeart und ungefähres Baujahr",
+            "Was Sie verbessern möchten: Heizkosten, Heizung, Fenster, Dämmung oder eine umfassende Sanierung",
+            "Falls vorhanden: Grundriss und Verbrauchsabrechnungen; sensible Unterlagen bitte erst nach Abstimmung senden"
+          ]
+        }
+      ],
+      "answer": "Nennen Sie mir Gebäudeart, Lage und Ihr Anliegen. So können wir gemeinsam klären, welche Beratungsleistung sinnvoll ist und welches Honorar dazugehört.",
+      "sources": [
+        {
+          "title": "Verbraucherzentrale: individueller Sanierungsfahrplan",
+          "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/individueller-sanierungsfahrplan-isfp-modernisieren-mit-koepfchen-59828"
+        },
+        {
+          "title": "Förderdatenbank des Bundes: Energieberatung für Wohngebäude",
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/energieberatung-fuer-wohngebaude.html"
+        }
+      ]
+    }
+  ]
+}
