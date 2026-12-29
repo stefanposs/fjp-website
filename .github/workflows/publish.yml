@@ -1,0 +1,53 @@
+name: Website nach Freigabe veröffentlichen
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Fachliche, rechtliche und Hosting-Freigabe liegt vor"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.release && vars.PAGES_RELEASE_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/test_site.py
+      - run: node scripts/test_check.cjs
+      - run: python scripts/test_contact_contrast.py
+      - name: Build production only after release checks
+        run: python scripts/build.py --production
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload generated website only
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: ${{ needs.build.result == 'success' && github.ref == 'refs/heads/main' && inputs.release && vars.PAGES_RELEASE_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
