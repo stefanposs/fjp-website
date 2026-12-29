@@ -4,7 +4,7 @@
   "location": "Trier",
   "address": "Klaus-Kordel-Straße 18",
   "postcode": "54296",
-  "region": "Trier und Umgebung",
+  "region": "Trier, Bitburg und Umgebung",
   "phone": "06585 9929912",
   "phone_uri": "+4965859929912",
   "email": "info@franz-josefposs.de",
@@ -144,7 +144,7 @@
     },
     {
       "q": "In welcher Region findet die Beratung statt?",
-      "a": "Mein Büro liegt in Trier-Kürenz. Die Beratung richtet sich insbesondere an Eigentümerinnen und Eigentümer in Trier und Umgebung. Weitere Orte können wir persönlich abstimmen."
+      "a": "Mein Büro liegt in Trier-Kürenz. Ich berate Eigentümerinnen und Eigentümer in Trier, Trier-Saarburg, Bitburg und der Verbandsgemeinde Bitburger Land. Weitere Orte können wir persönlich abstimmen."
     },
     {
       "q": "Was kostet eine Energieberatung in Trier?",
@@ -210,6 +210,24 @@
           "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/energieberatung-fuer-wohngebaude.html"
         }
       ]
+    }
+  ],
+  "service_areas": [
+    {
+      "@type": "City",
+      "name": "Trier"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Landkreis Trier-Saarburg"
+    },
+    {
+      "@type": "City",
+      "name": "Bitburg"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Verbandsgemeinde Bitburger Land"
     }
   ]
 }
