@@ -75,3 +75,25 @@ body{background:#fffefa}.header{background:#fffefa}.btn{border-radius:5px}.btn.p
 .contact .btn.secondary:hover,.contact .btn.secondary:active{color:#173728;background:#e9f5ef;border-color:#e9f5ef}
 .contact .btn.light:hover,.contact .btn.light:active{color:#173728;background:#e9f5ef}
 .contact .btn:focus-visible{outline:3px solid #ebc88f;outline-offset:4px}
+
+/* Conversion: clear, local contact paths without tracking or a form backend. */
+.hero .btn.hero-phone{color:#fff;padding:12px 16px;font-size:.95rem;text-align:center;display:inline-flex;justify-content:center;width:auto}
+.hero-secondary{margin:0 0 17px;font-size:.92rem;line-height:1.5}.hero-secondary a,.contact-hint a{text-underline-offset:3px;color:var(--green);font-weight:650}
+.contact-hint{font-size:.88rem;line-height:1.5;margin:14px 0 0;max-width:540px}
+.direct-actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.prepare-box{margin:30px 0 0;padding:24px;background:var(--light);border:1px solid #cadac9;border-radius:8px}
+.prepare-box h2{font-size:1.35rem;margin:0 0 12px}.prepare-box ul{padding-left:22px;margin:0 0 14px}.prepare-box li{margin:7px 0}.prepare-box p{margin:0}
+.mobile-contact{display:none}
+@media(max-width:570px){
+  .has-mobile-contact{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .mobile-contact{position:fixed;z-index:11;display:grid;grid-template-columns:1fr 1fr;gap:10px;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fffefa;border-top:1px solid var(--line);box-shadow:0 -3px 14px #142b2310}
+  .mobile-contact .btn{min-width:0;min-height:48px;padding:9px 8px;text-align:center;justify-content:center;font-size:.87rem;white-space:normal}
+  .hero .btn.hero-phone{width:100%;margin:0;font-size:.95rem}
+  .hero .actions{gap:10px}.hero-secondary{margin-bottom:14px}
+  .direct-actions .btn{width:100%}.prepare-box{padding:18px}
+  .has-mobile-contact a:focus-visible,.has-mobile-contact button:focus-visible{scroll-margin-bottom:90px}
+}
+@media print{.mobile-contact{display:none!important}.has-mobile-contact{padding-bottom:0}}
+/* Long German service titles must never widen the phone viewport. */
+@media(max-width:570px){.detail-hero h1{font-size:clamp(2rem,8.2vw,2.7rem);line-height:1.1;max-width:100%;hyphens:auto;overflow-wrap:anywhere}}
+@media(max-width:570px){.legal{overflow-wrap:anywhere}.legal a{overflow-wrap:anywhere;word-break:break-word}}

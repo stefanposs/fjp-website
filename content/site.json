@@ -8,7 +8,7 @@
   "phone": "06585 9929912",
   "phone_uri": "+4965859929912",
   "email": "info@franz-josefposs.de",
-  "domain": "https://stefanposs.github.io/fjp-website",
+  "domain": "https://franz-josefposs.de",
   "verified_for_publication": true,
   "hosting_approved": true,
   "legal_approved": true,
@@ -46,6 +46,11 @@
           "title": "Energieeffizienz-Expertenliste: Orientierung für private Bauherren",
           "url": "https://www.energie-effizienz-experten.de/fuer-private-bauherren/weitere-informationen"
         }
+      ],
+      "prepare": [
+        "Ort und Gebäudeart, ungefährer Bauzeitraum",
+        "Was Sie am Gebäude verbessern möchten",
+        "Vorhandene Grundrisse oder Verbrauchsdaten – falls zur Hand"
       ]
     },
     {
@@ -84,6 +89,11 @@
           "title": "dena: Methodik zum Sanierungsfahrplan",
           "url": "https://www.dena.de/projekte/energieberatung-und-individueller-sanierungsfahrplan-isfp"
         }
+      ],
+      "prepare": [
+        "Geplante Maßnahmen, zum Beispiel Fenster, Heizung oder Dämmung",
+        "Welche Arbeiten bereits erledigt wurden",
+        "Wann Sie die nächsten Schritte angehen möchten"
       ]
     },
     {
@@ -126,6 +136,11 @@
           "title": "Energieeffizienz-Expertenliste",
           "url": "https://www.energie-effizienz-experten.de/"
         }
+      ],
+      "prepare": [
+        "Welche Maßnahme Sie planen und an welchem Gebäude",
+        "Vorliegende Angebote, falls vorhanden",
+        "Ob Sie bereits einen Auftrag erteilt haben"
       ]
     }
   ],
