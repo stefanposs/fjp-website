@@ -11,8 +11,8 @@ if booking_url:
  u=urlsplit(booking_url)
  if u.scheme!='https' or u.netloc not in {'outlook.office.com','outlook.office365.com','bookings.cloud.microsoft','outlook.cloud.microsoft'} or not u.path or u.path=='/':
   raise SystemExit('Ungültiger Microsoft-Bookings-Link.')
- if production and (not booking.get('legal_approved') or 'Microsoft Bookings' not in (ROOT/'content/legal/datenschutz.html').read_text()):
-  raise SystemExit('VERÖFFENTLICHUNG GESPERRT: Bookings-Datenschutz nicht freigegeben.')
+ if production and (not booking.get('legal_approved') or not booking.get('public_link_verified') or 'id="terminbuchung"' not in (ROOT/'content/legal/datenschutz.html').read_text() or 'Microsoft Bookings' not in (ROOT/'content/legal/datenschutz.html').read_text()):
+  raise SystemExit('VERÖFFENTLICHUNG GESPERRT: Bookings-Link und Datenschutz müssen geprüft und freigegeben sein.')
 if production and review: raise SystemExit("Choose production or review")
 if production and not all(d[k] for k in ('verified_for_publication','hosting_approved','legal_approved','content_approved','image_rights_approved')):
  raise SystemExit('VERÖFFENTLICHUNG GESPERRT: Kontaktdaten, Rechtsseiten, Hosting, Bildrechte und Inhalte müssen geprüft und freigegeben werden.')
@@ -64,7 +64,7 @@ def booking_btn(cls='primary',label='Rückruf vereinbaren'):
 def booking_hint(prefix=''):
  if not booking_url:return ''
  anchor='#terminbuchung' if (production or review) and 'id="terminbuchung"' in (ROOT/'content/legal/datenschutz.html').read_text() else ''
- return '<p class="booking-hint">Ich rufe Sie zum gewählten Termin an. Alternativ: Videogespräch (Microsoft Teams). Buchung bei Microsoft Bookings. <a href="'+prefix+'datenschutz.html'+anchor+'">Datenschutz</a></p>'
+ return '<p class="booking-hint">Ich rufe Sie zum gewählten Termin an. Wählen Sie „Rückruf per Telefon“ oder „Videogespräch per Teams“ in Microsoft Bookings. <a href="'+prefix+'datenschutz.html'+anchor+'">Datenschutz</a></p>'
 def vcard_booking():
  return '<div class="vcard-booking">'+booking_btn('secondary')+booking_hint('../')+'</div>' if booking_url else ''
 def direct_actions(topic='Gebäudeenergieberatung'):

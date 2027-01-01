@@ -252,6 +252,7 @@
   },
   "bookings": {
     "url": "",
-    "legal_approved": false
+    "legal_approved": false,
+    "public_link_verified": false
   }
 }

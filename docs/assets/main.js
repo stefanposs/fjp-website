@@ -34,7 +34,7 @@ if(card){
 // The fixed mobile shortcuts are a fallback after the in-page contact controls
 // leave the viewport, not duplicate primary actions while those are visible.
 const mobileContact=document.querySelector('.mobile-contact');
-const primaryContact=document.querySelector('.hero-engagement .hero-phone, .detail-hero .btn.primary');
+const primaryContact=document.querySelector('.hero-engagement .booking-link') || document.querySelector('.hero-engagement .hero-phone, .detail-hero .btn.primary');
 if(mobileContact&&primaryContact&&typeof IntersectionObserver==='function'){
  const visibleContacts=new Set();
  const update=()=>{if(!mobileContact.contains(document.activeElement))mobileContact.hidden=visibleContacts.size>0};
