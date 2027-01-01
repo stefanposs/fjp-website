@@ -1,5 +1,5 @@
 """Static defensive checks for the reported contact button contrast."""
-import re
+import re,json
 from pathlib import Path
 from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
@@ -29,12 +29,14 @@ class Contact(HTMLParser):
         if tag=='a' and self.in_contact and 'btn' in a.get('class','').split():self.links.append(a)
     def handle_endtag(self,tag):
         if tag=='section':self.in_contact=False
+booking_url=json.loads((ROOT/'content/site.json').read_text()).get('bookings',{}).get('url','')
 count=0
 for p in [ROOT/'preview.html',*sorted((ROOT/'dist').glob('*.html'))]:
     t=p.read_text(); s=Contact();s.feed(t)
     if not s.links:continue
     assert any(a['href'].startswith('mailto:info@franz-josefposs.de?subject=') and 'secondary' in a['class'] for a in s.links),p
-    assert any(a['href']=='tel:+4965859929912' and 'light' in a['class'] for a in s.links),p
+    assert any(a['href']=='tel:+4965859929912' and ('secondary' if booking_url else 'light') in a['class'] for a in s.links),p
+    if booking_url:assert any(a['href']==booking_url and 'light' in a['class'] and 'booking-link' in a['class'] for a in s.links),p
     if p.name=='preview.html':assert '.contact .btn.secondary,.contact .btn.secondary:visited{color:#fff' in t
     else:assert (p.parent/'assets/style.css').read_text()==css
     count+=1

@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as tmp:
  q=Path(tmp)
  for folder in ('assets','content','scripts'):shutil.copytree(ROOT/folder,q/folder)
- cfg=json.loads((q/'content/site.json').read_text());card=cfg['contact_card'];expected='https://franz-josefposs.de/visitenkarte/'
+ cfg=json.loads((q/'content/site.json').read_text());cfg['bookings']={'url':'','legal_approved':False,'public_link_verified':False};(q/'content/site.json').write_text(json.dumps(cfg));card=cfg['contact_card'];expected='https://franz-josefposs.de/visitenkarte/'
  assert card['qr_url']==expected
  assert hashlib.sha256((q/'assets/vcard-qr.png').read_bytes()).hexdigest()==card['qr_sha256']
  class Tags(HTMLParser):
