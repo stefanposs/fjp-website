@@ -18,3 +18,4 @@ jobs:
       - run: python scripts/test_site.py
       - run: node scripts/test_check.cjs
       - run: python scripts/test_contact_contrast.py
+      - run: python scripts/test_vcard.py
