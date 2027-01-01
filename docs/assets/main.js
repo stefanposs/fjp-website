@@ -50,3 +50,20 @@ if(mobileContact&&primaryContact&&typeof IntersectionObserver==='function'){
  if(sectionContact)observer.observe(sectionContact);
  mobileContact.addEventListener('focusout',()=>requestAnimationFrame(update));
 }
+
+// Share a public URL with the OS share sheet when supported; never send automatically.
+const vcardShare=document.querySelector('#vcard-share');
+const vcardPrint=document.querySelector('#vcard-print');
+if(vcardShare){
+  const status=document.querySelector('#vcard-status');
+  if(typeof navigator.share==='function'||navigator.clipboard){
+    vcardShare.hidden=false;
+    vcardShare.addEventListener('click',async()=>{
+      try{
+        if(typeof navigator.share==='function')await navigator.share({title:'Franz-Josef Poß – Gebäudeenergieberatung',url:vcardShare.dataset.url});
+        else {await navigator.clipboard.writeText(vcardShare.dataset.url);vcardShare.textContent='Link kopieren';status.textContent='Der Link wurde kopiert.';}
+      }catch(e){if(e.name!=='AbortError')status.textContent='Bitte kopieren Sie den angezeigten Link.';}
+    });
+  }
+}
+if(vcardPrint){vcardPrint.hidden=false;vcardPrint.addEventListener('click',()=>window.print());}

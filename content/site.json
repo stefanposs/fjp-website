@@ -245,6 +245,11 @@
       "name": "Verbandsgemeinde Bitburger Land"
     }
   ],
+  "contact_card": {
+    "enabled": true,
+    "qr_url": "https://franz-josefposs.de/visitenkarte/",
+    "qr_sha256": "7f2a745563b8cebbd4cf17abc91194e106bf00f17f0c502dba0113fdeb956263"
+  },
   "bookings": {
     "url": "",
     "legal_approved": false

@@ -25,6 +25,20 @@
       "modifications": "Verkleinert, WebP-Konvertierung",
       "role": "Regionales Symbolmotiv, kein Kundenprojekt",
       "release_approved": true
+    },
+    {
+      "file": "assets/vcard-qr.png",
+      "origin": "Eigene maschinelle QR-Code-Erzeugung mittels Apple CoreImage für die beauftragte öffentliche digitale Visitenkarte; Inhalt unabhängig mit Apple Vision dekodiert",
+      "rights": "Eigene QR-Grafik ohne Drittanbieter-Motive oder personenbezogene Zusatzdaten",
+      "role": "QR-Link zur öffentlichen digitalen Visitenkarte",
+      "release_approved": true
+    },
+    {
+      "file": "assets/brand-mark.png",
+      "origin": "Verlustfreie Rasterisierung des bereits freigegebenen eigenen assets/brand-mark.svg mit sips, 256x256",
+      "rights": "Eigenständiger Entwurf; dieselbe öffentlich freigegebene Wort-Bild-Marke",
+      "role": "Kompatibles Unternehmenslogo für digitale Signaturen und Bookings",
+      "release_approved": true
     }
   ]
 }

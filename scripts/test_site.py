@@ -106,7 +106,7 @@ ck(portable.count('<h1>')==1,'portable single primary heading')
 with tempfile.TemporaryDirectory() as tmp:
  q=Path(tmp);shutil.copytree(root/'content',q/'content');shutil.copytree(root/'assets',q/'assets');shutil.copytree(root/'scripts',q/'scripts');cfg=json.loads((q/'content/site.json').read_text())
  for k in ('verified_for_publication','hosting_approved','legal_approved','content_approved','image_rights_approved'):cfg[k]=True
- cfg['domain']='https://example.invalid';cfg['bookings']={'url':'','legal_approved':False};(q/'content/site.json').write_text(json.dumps(cfg))
+ cfg['domain']='https://example.invalid';cfg['bookings']={'url':'','legal_approved':False};cfg['contact_card']={'enabled':False};(q/'content/site.json').write_text(json.dumps(cfg))
  registry=json.loads((q/'content/image-rights.json').read_text()); registry['public_release_approved']=True
  for asset in registry['assets']:asset['release_approved']=True
  (q/'content/image-rights.json').write_text(json.dumps(registry))

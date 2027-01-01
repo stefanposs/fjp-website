@@ -33,12 +33,19 @@ with tempfile.TemporaryDirectory() as tmp:
    assert attrs['referrerpolicy']=='no-referrer'
   assert not any(tag in ('iframe','script','img','link') and any('outlook.office.com' in a.get(k,'') for k in ('src','href')) for tag,a in tags)
   if not legal:
-   assert 'Telefon oder per Microsoft Teams' in page
+   assert 'Ich rufe Sie zum gewählten Termin an.' in page and 'Videogespräch (Microsoft Teams)' in page
+   assert 'Rückruf vereinbaren' in page and 'Rückruf buchen' in page
    assert 'tel:+4965859929912' in page and 'mailto:info@franz-josefposs.de' in page
+ card=(q/'dist/visitenkarte/index.html').read_text()
+ assert card.count('booking-link')==1 and 'Rückruf vereinbaren' in card and 'Videogespräch (Microsoft Teams)' in card
+ assert 'Kontakt speichern' in card and 'mailto:info@franz-josefposs.de' in card and 'tel:+4965859929912' in card
+ assert 'href="../datenschutz.html"' in card
+ assert not any(tag in ('iframe','script','img','link') and any('outlook.office.com' in a.get(k,'') for k in ('src','href')) for tag,a in Tags(card).tags)
  legal=q/'content/legal/datenschutz.html'
  legal.write_text(legal.read_text()+'<h2 id="terminbuchung">Microsoft Bookings</h2><p>Nur isolierter Test, keine Freigabe.</p>')
  configure(url,True);assert_ok('--review');assert_ok('--production')
  assert 'id="terminbuchung"' in (q/'dist/datenschutz.html').read_text()
  assert 'href="datenschutz.html#terminbuchung"' in (q/'dist/index.html').read_text()
+ assert 'href="../datenschutz.html#terminbuchung"' in (q/'dist/visitenkarte/index.html').read_text()
  assert 'href="#terminbuchung"' in (q/'preview.html').read_text() or 'href="#datenschutz"' in (q/'preview.html').read_text()
 print('PASS: Bookings feature disabled, allowlist, publish gate, five conversion pages, three legal pages and no third-party loads')
