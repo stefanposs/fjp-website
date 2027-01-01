@@ -184,3 +184,11 @@ body{background:#fffefa}.header{background:#fffefa}.btn{border-radius:5px}.btn.p
   .service-details{padding:30px 0 17px}
   .expert-section{padding-top:24px}
 }
+
+/* Online booking is one clear next step; direct phone and email remain available. */
+.booking-hint{font-size:.86rem;line-height:1.45;margin:0 0 15px;color:var(--muted);max-width:540px}
+.booking-hint a{font-weight:650;color:inherit}
+.contact .booking-hint{color:#cee4d8}
+.booking-actions .booking-link{flex:1 0 100%;max-width:540px}
+.hero-engagement .booking-actions .btn.secondary{flex:1 1 auto;max-width:265px}
+@media(max-width:570px){.hero-engagement .booking-actions{grid-template-columns:1fr 1fr}.hero-engagement .booking-actions .booking-link{grid-column:1 / -1;max-width:none}.hero-engagement .booking-actions .btn.secondary{max-width:none;min-width:0;font-size:.84rem;padding:10px 5px}.booking-hint{margin-bottom:11px}.detail-hero .booking-actions{display:grid;grid-template-columns:1fr 1fr}.detail-hero .booking-actions .booking-link{grid-column:1 / -1}.detail-hero .booking-actions .btn.secondary{white-space:normal;font-size:.84rem;padding:8px}.detail-hero .booking-hint{margin-top:10px}}

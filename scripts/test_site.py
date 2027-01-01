@@ -65,12 +65,13 @@ ck('data-portable="true"' in portable,'portable consultation check')
 ck('CC0 1.0' in (root/'dist/bildnachweise.html').read_text(),'hero provenance')
 ck('Energieberatung in Trier und Bitburg.' in home.split('<h1>',1)[1].split('</h1>',1)[0],'H1 local intent')
 home_scan=Scan();home_scan.feed(home)
-ck(any(tag=='a' and 'hero-phone' in a.get('class','').split() and a.get('href')=='tel:+4965859929912' for tag,a in home_scan.tags),'direct phone surfaced')
+booking_url=json.loads((root/'content/site.json').read_text()).get('bookings',{}).get('url','')
+ck(any(tag=='a' and a.get('href')=='tel:+4965859929912' for tag,a in home_scan.tags),'direct phone surfaced')
 ck(any(tag=='a' and a.get('href','').startswith('mailto:info@franz-josefposs.de?subject=') and 'body=' in a.get('href','') for tag,a in home_scan.tags),'prepared email only')
 ck('class="mobile-contact"' in home and 'class="has-mobile-contact"' in home,'mobile contact bar')
 ck(home.index('class="hero-intro"')<home.index('class="hero-photo portrait-hero"')<home.index('class="hero-engagement"'),'logical mobile reading order title, person, actions')
 ck('Sanieren mit Plan.' in home.split('<h1>',1)[1].split('</h1>',1)[0],'compact hero heading')
-ck(home.count('class="btn primary hero-phone"')==1,'single in-hero primary call')
+ck(home.count('class="btn primary hero-phone"')==1 if not booking_url else home.count('class="btn primary booking-link"')==2,'single in-hero primary contact and mobile fallback')
 ck('class="hero-engagement"' in home and 'hero-copy' not in home,'separate hero engagement')
 
 ck('class="mobile-contact"' not in (root/'dist/impressum.html').read_text(),'no conversion bar on legal pages')
@@ -105,7 +106,7 @@ ck(portable.count('<h1>')==1,'portable single primary heading')
 with tempfile.TemporaryDirectory() as tmp:
  q=Path(tmp);shutil.copytree(root/'content',q/'content');shutil.copytree(root/'assets',q/'assets');shutil.copytree(root/'scripts',q/'scripts');cfg=json.loads((q/'content/site.json').read_text())
  for k in ('verified_for_publication','hosting_approved','legal_approved','content_approved','image_rights_approved'):cfg[k]=True
- cfg['domain']='https://example.invalid';(q/'content/site.json').write_text(json.dumps(cfg))
+ cfg['domain']='https://example.invalid';cfg['bookings']={'url':'','legal_approved':False};(q/'content/site.json').write_text(json.dumps(cfg))
  registry=json.loads((q/'content/image-rights.json').read_text()); registry['public_release_approved']=True
  for asset in registry['assets']:asset['release_approved']=True
  (q/'content/image-rights.json').write_text(json.dumps(registry))

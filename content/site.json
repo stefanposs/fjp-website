@@ -244,5 +244,9 @@
       "@type": "AdministrativeArea",
       "name": "Verbandsgemeinde Bitburger Land"
     }
-  ]
+  ],
+  "bookings": {
+    "url": "",
+    "legal_approved": false
+  }
 }
