@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Poß;Franz-Josef;;;
+FN:Franz-Josef Poß
+ORG:Gebäudeenergieberatung Franz-Josef Poß
+TITLE:Gebäudeenergieberater
+TEL;TYPE=WORK,VOICE:+4965859929912
+EMAIL;TYPE=INTERNET,WORK:info@franz-josefposs.de
+ADR;TYPE=WORK:;;Klaus-Kordel-Straße 18;Trier;Rheinland-Pfalz;54296;Deutsch
+ land
+URL:https://franz-josefposs.de/
+NOTE:Gebäudeenergieberatung\, Sanierungsplanung und Fördermittelberatung 
+ in Trier\, Bitburg und Umgebung.
+END:VCARD
