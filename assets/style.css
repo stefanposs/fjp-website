@@ -97,3 +97,90 @@ body{background:#fffefa}.header{background:#fffefa}.btn{border-radius:5px}.btn.p
 /* Long German service titles must never widen the phone viewport. */
 @media(max-width:570px){.detail-hero h1{font-size:clamp(2rem,8.2vw,2.7rem);line-height:1.1;max-width:100%;hyphens:auto;overflow-wrap:anywhere}}
 @media(max-width:570px){.legal{overflow-wrap:anywhere}.legal a{overflow-wrap:anywhere;word-break:break-word}}
+
+/* The home hero is a logical reading sequence: title, real person, direct contact.
+   On larger displays the portrait stays in the existing right-hand column. */
+.hero-grid{grid-template-areas:"intro portrait" "engagement portrait";grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);row-gap:24px;column-gap:54px;align-items:stretch}
+.hero-intro{grid-area:intro;align-self:end;min-width:0}
+.hero-engagement{grid-area:engagement;align-self:start;min-width:0}
+.hero-photo.portrait-hero{grid-area:portrait;align-self:center;margin:0}
+.hero h1 em{display:block}
+.hero-engagement .actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+.hero-engagement .actions .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;line-height:1.25;box-sizing:border-box}
+.hero-engagement .hero-phone{align-self:stretch;margin:0;padding:12px 16px;color:#fff}
+.mobile-contact[hidden]{display:none!important}
+/* A normal-flow header is robust to Safari's dynamic viewport and restored scroll.
+   Its menu opens into the page rather than covering the first heading or anchor. */
+@media(max-width:890px){
+  html{scroll-padding-top:16px}
+  .header{position:relative;top:auto;z-index:auto}
+  .header .container{min-height:64px;flex-wrap:wrap;gap:8px}
+  .header .menu{min-width:44px;min-height:44px}
+  .header .nav{position:static;flex:1 0 100%;padding:8px 0 16px;max-width:100%;border:0;background:transparent;gap:4px}
+  .header .nav a{display:flex;align-items:center;min-height:44px;width:100%;padding:9px 0}
+  .header .nav a.btn{justify-content:center;padding:12px}
+  .hero-grid{grid-template-areas:"intro" "portrait" "engagement";grid-template-columns:minmax(0,1fr);gap:22px}
+  .hero-photo.portrait-hero{align-self:stretch}
+}
+@media(max-width:570px){
+  .hero{padding:23px 0 27px}
+  .hero-grid{gap:16px}
+  .hero-region{display:none}
+  .hero-intro .eyebrow{display:block;font-size:.72rem;line-height:1.4;letter-spacing:.085em;margin-bottom:11px}
+  .hero h1{font-size:clamp(1.88rem,7.8vw,2.12rem);line-height:1.12;letter-spacing:-.038em;margin:0 0 12px}
+  .hero h1 em{font-size:1.28rem;line-height:1.3;letter-spacing:-.02em;margin-top:7px}
+  .hero .lead{font-size:1rem;line-height:1.5;margin:0;max-width:none}
+  .hero-photo.portrait-hero{display:grid;grid-template-columns:106px minmax(0,1fr);align-items:stretch;background:#fffefa;border-radius:8px;min-height:116px}
+  .hero-photo .portrait-frame{width:106px;height:116px;min-height:116px}
+  .hero-photo .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .portrait-caption{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:10px 13px;border-top:0;border-left:1px solid #dce4d5;min-width:0}
+  .portrait-caption .caption-mark{display:none}
+  .portrait-caption strong{font-size:.98rem;line-height:1.25}
+  .portrait-caption small{font-size:.79rem;line-height:1.4;margin-top:3px}
+  .portrait-link{font-size:.8rem;line-height:1.4;min-height:44px;display:inline-flex;align-items:center;margin:0;padding:0}
+  .hero-engagement .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 13px}
+  .hero-engagement .actions .btn{display:flex;width:100%;min-width:0;min-height:48px;text-align:center;align-items:center;justify-content:center;padding:11px 14px;line-height:1.25;box-sizing:border-box}
+  .hero-engagement .actions .btn>span{display:block;text-align:center;flex:0 1 auto}
+  .hero-secondary{margin:0 0 11px;line-height:1.4;font-size:.9rem}
+  .hero-trust{display:flex;flex-wrap:wrap;gap:6px 15px;margin:0;font-size:.85rem;line-height:1.4}
+  .hero-trust span{display:inline-flex;align-items:center;gap:5px}
+  html{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Legibility over decorative tight tracking; compact yet readable service starts. */
+.hero h1{font-size:clamp(2.65rem,4.45vw,3.85rem);line-height:1.08;letter-spacing:-.032em}
+.hero h1 em{font-size:.69em;line-height:1.2;margin-top:8px;letter-spacing:-.024em}
+.direct-actions .btn{display:flex;justify-content:center;align-items:center;text-align:center;min-height:48px;line-height:1.25}
+.direct-actions .btn>span{display:block;text-align:center}
+.faq summary{min-height:44px;align-items:center}
+.faq summary:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:4px}
+@media(max-width:570px){
+  .hero h1{font-size:clamp(1.88rem,7.8vw,2.12rem);line-height:1.12;letter-spacing:-.032em}
+  .hero h1 em{font-size:1.28rem;line-height:1.3;letter-spacing:-.02em;margin-top:7px}
+  .detail-hero{padding:26px 0 30px}
+  .detail-hero .breadcrumb{margin-bottom:13px}
+  .detail-hero .eyebrow{font-size:.72rem;letter-spacing:.085em;line-height:1.4}
+  .detail-hero h1{font-size:clamp(1.85rem,7.7vw,2.06rem);line-height:1.13;letter-spacing:-.035em;margin:11px 0 13px}
+  .detail-hero p{font-size:1rem;line-height:1.55;margin-bottom:13px}
+  .detail-hero .direct-actions{margin-top:14px;gap:9px}
+  .detail-hero .contact-hint{font-size:.84rem;margin:9px 0 0}
+  .section{padding:36px 0}
+  .section-title{margin-bottom:20px}
+  .faq details{padding:10px 2px}
+  .faq summary{gap:12px}
+}
+
+/* Keep detail pages readable and more compact between the two information groups. */
+.detail-hero{padding:42px 0}
+.detail-hero h1{font-size:clamp(2.5rem,4.15vw,3.8rem);line-height:1.12;letter-spacing:-.025em;max-width:900px}
+.section-title h2,.contact h2,.detail-hero + .section h2,.expert-section h2{letter-spacing:-.028em}
+.service-details{padding:48px 0 30px}
+.expert-section{padding-top:34px}
+@media(max-width:570px){
+  .hero-photo .portrait-frame{height:auto;min-height:116px;align-self:stretch}
+  .hero-photo .portrait-frame img{position:absolute;inset:0;transform:scale(1.38);transform-origin:50% 24%}
+  .detail-hero{padding:26px 0 30px}
+  .detail-hero h1{font-size:clamp(1.85rem,7.7vw,2.06rem);line-height:1.13;letter-spacing:-.027em}
+  .service-details{padding:30px 0 17px}
+  .expert-section{padding-top:24px}
+}

@@ -24,4 +24,27 @@ for(const portable of [false,true]){
  }
  const {elems:e,click}=setup(portable);click('',{goal:'planung'});click('check-back');ck(!e['check-step-1'].hidden,'back');
 }
-console.log('PASS: '+count+' consultation check logic assertions');
+// Fixed contact fallback is visible only away from direct in-page contacts,
+// and never disappears while a keyboard user has focus inside it.
+{
+ const primary={},footer={},focused={};let callback,focusout,targets=[];
+ const bar={hidden:false,contains(el){return el===focused},addEventListener(name,fn){assert.equal(name,'focusout');focusout=fn}};
+ const doc={activeElement:null,querySelector(sel){
+  if(sel==='.mobile-contact')return bar;
+  if(sel==='.hero-engagement .hero-phone, .detail-hero .btn.primary')return primary;
+  if(sel==='.contact .btn.light')return footer;
+  return null;
+ }};
+ class FakeObserver{constructor(fn){callback=fn}observe(el){targets.push(el)}}
+ vm.runInNewContext(fs.readFileSync('assets/main.js','utf8'),{document:doc,IntersectionObserver:FakeObserver,requestAnimationFrame(fn){fn()}});
+ const observe=(target,isIntersecting,intersectionRatio)=>callback([{target,isIntersecting,intersectionRatio}]);
+ ck(targets.length===2&&targets.includes(primary)&&targets.includes(footer),'hero and footer observed');
+ observe(primary,true,1);ck(bar.hidden,'no duplicate contact when hero visible');
+ observe(primary,false,0);ck(!bar.hidden,'contact fallback appears after hero scroll');
+ observe(footer,true,.8);ck(bar.hidden,'no duplicate contact when footer visible');
+ observe(footer,false,0);ck(!bar.hidden,'contact fallback visible between direct actions');
+ doc.activeElement=focused;observe(primary,true,1);ck(!bar.hidden,'focused shortcut not hidden');
+ doc.activeElement=null;focusout();ck(bar.hidden,'fallback hides after focus leaves');
+ observe(primary,true,.2);ck(!bar.hidden,'partially clipped primary retains fallback');
+}
+console.log('PASS: '+count+' consultation and contact fallback logic assertions');

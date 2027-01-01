@@ -30,3 +30,23 @@ if(card){
     } else if(btn.id==='check-back'||btn.id==='check-reset'){goal=null;show(1);}
   });
 }
+
+// The fixed mobile shortcuts are a fallback after the in-page contact controls
+// leave the viewport, not duplicate primary actions while those are visible.
+const mobileContact=document.querySelector('.mobile-contact');
+const primaryContact=document.querySelector('.hero-engagement .hero-phone, .detail-hero .btn.primary');
+if(mobileContact&&primaryContact&&typeof IntersectionObserver==='function'){
+ const visibleContacts=new Set();
+ const update=()=>{if(!mobileContact.contains(document.activeElement))mobileContact.hidden=visibleContacts.size>0};
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+     if(entry.isIntersecting&&entry.intersectionRatio>=.75)visibleContacts.add(entry.target);
+     else visibleContacts.delete(entry.target);
+   }
+   update();
+ },{threshold:[0,.75,1]});
+ observer.observe(primaryContact);
+ const sectionContact=document.querySelector('.contact .btn.light');
+ if(sectionContact)observer.observe(sectionContact);
+ mobileContact.addEventListener('focusout',()=>requestAnimationFrame(update));
+}
