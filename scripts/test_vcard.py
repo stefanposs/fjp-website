@@ -20,6 +20,11 @@ with tempfile.TemporaryDirectory() as tmp:
  assert 'href="tel:+4965859929912"' in text and 'href="mailto:info@franz-josefposs.de"' in text
  assert 'download="Franz-Josef-Poss.vcf"' in text and 'download="Franz-Josef-Poss-QR.png"' in text
  assert 'href="https://franz-josefposs.de/visitenkarte/"' in text and 'id="vcard-share"' in text and 'id="vcard-print"' in text
+ review='https://search.google.com/local/writereview?placeid=ChIJ5Y5eu_BjlUcR_KBwKNtz4uU'
+ links=[a for tag,a in tags if tag=='a' and a.get('href')==review]
+ assert len(links)==1 and text.count(review)==1 and 'Google-Bewertung abgeben' in text
+ assert links[0]['rel']=='noopener noreferrer' and links[0]['referrerpolicy']=='no-referrer'
+ assert links[0]['class']=='btn secondary'
  assert all(not a.get('src','').startswith(('https:','http:','//')) for tag,a in tags)
  for tag,a in tags:
   for attr in ['href','src']:
