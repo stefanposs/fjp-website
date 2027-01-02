@@ -197,5 +197,6 @@ body{background:#fffefa}.header{background:#fffefa}.btn{border-radius:5px}.btn.p
 @media(max-width:690px){.contact-card-page{padding:20px 0 34px}.vcard{grid-template-columns:minmax(0,1fr);padding:20px;gap:22px}.vcard-profile{gap:14px;padding-bottom:18px}.vcard-portrait{width:84px;height:100px}.vcard-profile .eyebrow{font-size:.67rem;letter-spacing:.08em}.vcard h1{font-size:1.7rem}.vcard-title{font-size:.89rem}.vcard-share{padding:18px}.vcard-qr{width:176px;height:176px}}
 @media print{body{background:white;color:black}.header,.footer,.breadcrumb,.preview,.vcard-actions,.vcard-download,.vcard-help,#vcard-status,.skip{display:none!important}.contact-card-page{padding:0;background:white}.vcard{box-shadow:none;border:none;grid-template-columns:1fr 220px;gap:20px;padding:0}.vcard-share{background:white;border:1px solid #aaa}.vcard a{color:black;text-decoration:none}.vcard-profile{break-inside:avoid}.vcard-qr{width:155px;height:155px}}
 
+.vcard-review{margin-top:14px}.vcard-review .btn{width:100%}
 .vcard-booking{margin-top:14px}.vcard-booking .booking-link{display:flex;width:100%;min-height:48px}.vcard-booking .booking-hint{margin:9px 0 0}.vcard-booking .booking-hint a{color:var(--green)}
 @media print{.vcard-booking{display:none!important}}
